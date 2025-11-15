@@ -1,23 +1,25 @@
-import { useState } from "react";
-import MainInput from "../../components/input/MainInput/MainInput";
-
 import styles from "./SearchFilterBar.module.scss";
+import Search from "./components/Search";
+import { useSearchFilterBar } from "./hooks/useSearchFilterBar";
 
 interface SearchFilterBarProps {
 
 }
 
 export default function SearchFilterBar({  }: SearchFilterBarProps) {
-	const [name, setName] = useState("");
+	const {
+		spareParts,
+		name,
+		changeName,
+		getSpareParts,
+	} = useSearchFilterBar();
+
+	console.log(spareParts, getSpareParts)
 
 	return (
 		<div className={styles.bar}>
 			<form className={styles.form}>
-				<MainInput
-					className={styles.input}
-					value={name}
-					onChange={setName}
-				/>
+				<Search value={name} onChange={changeName} />
 			</form>
 		</div>
 	)
