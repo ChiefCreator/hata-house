@@ -1,0 +1,11 @@
+.button {
+	padding: 10px 16px;
+	border-radius: 8px;
+	overflow: hidden;
+	cursor: pointer;
+
+	&[data-variant="primary"] {
+		background-color: var(--color-primary);
+		color: white;
+	}
+}
