@@ -1,5 +1,9 @@
+import Container from "../components/utils/Container/Container";
+
 export default function App() {
   return (
-    "App"
+    <Container>
+      App
+    </Container>
   )
 }
