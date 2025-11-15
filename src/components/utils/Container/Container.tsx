@@ -1,4 +1,4 @@
-import type { BaseComponent } from "../../types/root/BaseComponent";
+import type { BaseComponent } from "../../../types/root/BaseComponent";
 
 import clsx from "clsx";
 import styles from "./Container.module.scss";
