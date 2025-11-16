@@ -1,6 +1,6 @@
+import { useSparePartsContext } from "../hooks/useSparePartsContext";
 import styles from "./SearchFilterBar.module.scss";
 import Search from "./components/Search";
-import { useSearchFilterBar } from "./hooks/useSearchFilterBar";
 
 interface SearchFilterBarProps {
 
@@ -8,18 +8,19 @@ interface SearchFilterBarProps {
 
 export default function SearchFilterBar({  }: SearchFilterBarProps) {
 	const {
-		spareParts,
-		name,
-		changeName,
 		getSpareParts,
-	} = useSearchFilterBar();
+	} = useSparePartsContext();
 
-	console.log(spareParts, getSpareParts)
+	const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+		e.preventDefault();
+		
+		getSpareParts();
+	}
 
 	return (
 		<div className={styles.bar}>
-			<form className={styles.form}>
-				<Search value={name} onChange={changeName} />
+			<form className={styles.form} onSubmit={handleSubmit}>
+				<Search />
 			</form>
 		</div>
 	)
