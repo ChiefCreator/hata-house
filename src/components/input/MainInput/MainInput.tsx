@@ -7,10 +7,11 @@ import styles from "./MainInput.module.scss";
 interface MainInputProps extends BaseComponent {
 	value?: string;
 	defaultValue?: string;
+	placeholder?: string;
 	onChange?: (val: string) => void;
 }
 
-export default function MainInput({ className, value, defaultValue, onChange }: MainInputProps) {
+export default function MainInput({ className, value, defaultValue, placeholder, onChange }: MainInputProps) {
 	return (
 		<Input
 			className={clsx(styles.input, className)}
@@ -18,7 +19,7 @@ export default function MainInput({ className, value, defaultValue, onChange }: 
 			defaultValue={defaultValue}
 			onChange={onChange}
 		>
-			<Input.Control className={styles.control} />
+			<Input.Control className={styles.control} placeholder={placeholder} />
 		</Input>
 	)
 }

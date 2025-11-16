@@ -20,6 +20,7 @@ export default function Search({ className }: SearchProps) {
 			<MainInput
 				className={styles.input}
 				value={name}
+				placeholder="Введите название запчасти"
 				onChange={changeName}
 			/>
 
