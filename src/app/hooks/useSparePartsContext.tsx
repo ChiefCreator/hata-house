@@ -10,6 +10,8 @@ interface SparePartsContextType {
 	spareParts?: SparePart[];
 	name: string;
 	isSuccess: boolean;
+	isLoading: boolean;
+	isError: boolean;
 	debouncedFilters?: SparePartFilters;
 	changeName: (val: string) => void;
 	getSpareParts: (options?: RefetchOptions | undefined) => Promise<QueryObserverResult<SparePart[], Error>>
@@ -19,7 +21,7 @@ export const SparePartsContext = createContext<SparePartsContextType | undefined
 
 export function SparePartsProvider({ children }: { children: React.ReactNode }) {
 	const [name, setName] = useState('');
-	const { refetch, data, isSuccess, debouncedFilters } = useGetSpareParts({ filters: { name: name.trim() } });
+	const { refetch, data, isSuccess, isLoading, isError, debouncedFilters } = useGetSpareParts({ filters: { name: name.trim() } });
 
 	const changeName = useCallback((val: string) => {
 		setName(val);
@@ -30,6 +32,8 @@ export function SparePartsProvider({ children }: { children: React.ReactNode }) 
 			spareParts: data,
 			name,
 			isSuccess,
+			isLoading,
+			isError,
 			debouncedFilters,
 			changeName,
 			getSpareParts: refetch,

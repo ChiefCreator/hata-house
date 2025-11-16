@@ -7,7 +7,15 @@ interface SparePartsListProps {
 }
 
 export default function SparePartsList({ }: SparePartsListProps) {
-	const { spareParts, isSuccess, debouncedFilters } = useSparePartsContext();
+	const { spareParts, debouncedFilters, isSuccess, isLoading, isError } = useSparePartsContext();
+
+	if (isError) {
+		return "Ошибка получения запчастей";
+	}
+
+	if (isLoading) {
+		return "Загрузка...";
+	}
 
 	if (isSuccess && !spareParts?.length) {
 		return (
