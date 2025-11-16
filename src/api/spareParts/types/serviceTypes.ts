@@ -3,6 +3,8 @@ import type { SparePartFilters } from "../../../types/sparePart/sparePartFilters
 
 export interface GetAllReq {
 	filters?: SparePartFilters;
+	page: number;
+	limit: number;
 }
 
 export interface GetAllRes {

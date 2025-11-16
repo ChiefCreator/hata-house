@@ -15,17 +15,7 @@ class SparePartsService {
       },
     });
 
-    let results = res?.data?.Results;
-
-    if (filters?.name) {
-      const needle = filters.name.toLowerCase();
-
-      results = results.filter(item =>
-        item.Name?.toLowerCase().startsWith(needle)
-      );
-    }
-
-    return results;
+    return res.data.Results;
   }
 }
 

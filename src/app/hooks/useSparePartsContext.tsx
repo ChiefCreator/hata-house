@@ -13,19 +13,31 @@ interface SparePartsContextType {
 	isLoading: boolean;
 	isError: boolean;
 	debouncedFilters?: SparePartFilters;
+	page: number;
+	totalPages: number;
 	changeName: (val: string) => void;
-	getSpareParts: (options?: RefetchOptions | undefined) => Promise<QueryObserverResult<SparePart[], Error>>
+	getSpareParts: (options?: RefetchOptions | undefined) => Promise<QueryObserverResult<SparePart[], Error>>;
+	changePage: (page: number) => void;
 };
 
 export const SparePartsContext = createContext<SparePartsContextType | undefined>(undefined);
 
 export function SparePartsProvider({ children }: { children: React.ReactNode }) {
 	const [name, setName] = useState('');
-	const { refetch, data, isSuccess, isLoading, isError, debouncedFilters } = useGetSpareParts({ filters: { name: name.trim() } });
+	const [page, setPage] = useState(1);
+	const { refetch, data, isSuccess, isLoading, isError, debouncedFilters, totalPages } = useGetSpareParts({
+		page,
+		limit: 10,
+		filters: { name: name.trim() },
+	});
 
 	const changeName = useCallback((val: string) => {
 		setName(val);
 	}, [setName]);
+
+	const changePage = useCallback((page: number) => {
+		setPage(page);
+	}, [setPage]);
 
 	return (
 		<SparePartsContext.Provider value={{
@@ -35,8 +47,11 @@ export function SparePartsProvider({ children }: { children: React.ReactNode }) 
 			isLoading,
 			isError,
 			debouncedFilters,
+			page,
+			totalPages,
 			changeName,
 			getSpareParts: refetch,
+			changePage,
 		}}>
 			{children}
 		</SparePartsContext.Provider>

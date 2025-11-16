@@ -5,3 +5,15 @@
 .header {
 	padding-bottom: 20px;
 }
+
+.content {
+	display: flex;
+	flex-direction: column;
+}
+
+.pagination {
+	margin: 20px auto 0 auto;
+	display: flex;
+	align-items: center;
+	gap: 20px;
+}
